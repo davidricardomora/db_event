@@ -517,6 +517,7 @@ carga("hecho_facturacion", dates=["periodo"], bools=["pago"])
 carga("hecho_ticket_soporte", dates=["fecha_apertura"])
 
 # COMMAND ----------
+
 if "fq" not in globals(): raise RuntimeError("Faltan las celdas del inicio (la sesión se reinició o se ejecutó esta celda sola). Haz clic en Run all, arriba, para ejecutar el notebook desde el principio.")
 # ## 4.2 feature_churn (variables de comportamiento, sin leakage)
 spark.sql(f"""CREATE OR REPLACE TABLE {fq}.feature_churn AS
@@ -532,6 +533,7 @@ JOIN {fq}.dim_plan p ON p.id_plan=a.id_plan
 LEFT JOIN u ON u.id_cliente=c.id_cliente LEFT JOIN f ON f.id_cliente=c.id_cliente LEFT JOIN t ON t.id_cliente=c.id_cliente""")
 
 # COMMAND ----------
+
 if "fq" not in globals(): raise RuntimeError("Faltan las celdas del inicio (la sesión se reinició o se ejecutó esta celda sola). Haz clic en Run all, arriba, para ejecutar el notebook desde el principio.")
 # ## 4.3 Comentarios + constraints (documentación para Genie y Discovery)
 tabc={"dim_cliente":"Dimensión de clientes.","dim_plan":"Dimensión de planes.","dim_fecha":"Dimensión calendario.",
@@ -559,6 +561,7 @@ for t in ["hecho_suscripcion","hecho_uso","hecho_facturacion","hecho_ticket_sopo
     _run(f"ALTER TABLE {fq}.{t} ADD CONSTRAINT fk_{t}_cli FOREIGN KEY (id_cliente) REFERENCES {fq}.dim_cliente(id_cliente) NOT ENFORCED RELY")
 
 # COMMAND ----------
+
 if "fq" not in globals(): raise RuntimeError("Faltan las celdas del inicio (la sesión se reinició o se ejecutó esta celda sola). Haz clic en Run all, arriba, para ejecutar el notebook desde el principio.")
 # ## 4.4 Base de conocimiento (volumen + documentos)
 spark.sql(f"CREATE VOLUME IF NOT EXISTS {fq}.kb_volume COMMENT 'Base de conocimiento de retención'")

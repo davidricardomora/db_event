@@ -1,6 +1,6 @@
 # 01 · SQL con IA
 
-![Ruta From Zero to Hero con énfasis en lo construido hasta el Ejercicio 01](../assets/arquitectura_01.svg)
+![Ruta From Zero to Hero con énfasis en lo construido hasta el Ejercicio 01](../assets/arquitectura_01.svg) - Test
 
 > _Resaltado, lo que ya construiste en la ruta hasta este punto; en gris, lo que todavía viene._
 
